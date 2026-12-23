@@ -1,6 +1,6 @@
 # Secondhand Safe
 
-**Secondhand Safe** is a three-origin Open Agentic Web network that helps secondhand marketplace buyers verify listings for fair pricing, active product recalls, and payment/meetup scams before messaging a seller or meeting in person.
+**Secondhand Safe** is a three-origin Open Agentic Web network that helps secondhand marketplace buyers verify listings for fair pricing, active product recalls, and payment or meetup scams before messaging a seller or meeting in person.
 
 ## Live Origins
 
@@ -9,6 +9,31 @@
 | [Secondhand Safe — Buyer Desk](https://secondhand-safe-desk.vercel.app/) | Primary buyer workspace, price sanity evaluator, cross-site orchestrator, and irreversible seller-question confirmation | [`agent-manifest.json`](https://secondhand-safe-desk.vercel.app/agent-manifest.json) | [`llms.txt`](https://secondhand-safe-desk.vercel.app/llms.txt) |
 | [Public Product Recall Registry](https://secondhand-safe-recalls.vercel.app/) | Independent partner node serving CPSC, Health Canada, and Taiwan BSMI recall lookups via cross-origin action bridge | [`agent-manifest.json`](https://secondhand-safe-recalls.vercel.app/agent-manifest.json) | [`llms.txt`](https://secondhand-safe-recalls.vercel.app/llms.txt) |
 | [Meetup & Payment Safety Advisor](https://secondhand-safe-meetup.vercel.app/) | Independent partner node evaluating payment risk, bait pricing, and safe exchange checklists via cross-origin action bridge | [`agent-manifest.json`](https://secondhand-safe-meetup.vercel.app/agent-manifest.json) | [`llms.txt`](https://secondhand-safe-meetup.vercel.app/llms.txt) |
+
+## Architecture
+
+```
+Visitor Browser (BYOK API Key & Private Buyer Notes stay strictly local)
+│
+├── 1. Buyer Desk (https://secondhand-safe-desk.vercel.app)
+│     ├── Open Agentic Web browser runtime (runtime/) + BYOK settings (OpenRouter / OpenAI-compatible)
+│     ├── Grounded site actions:
+│     │     • get_desk_state (read)
+│     │     • evaluate_listing_price (read)
+│     │     • draft_seller_questions (write)
+│     │     • send_seller_questions (irreversible — browser confirmation required)
+│     ├── shared/peer-consent-log.js (audits every outbound cross-origin payload)
+│     │
+│     ├── [Explicit Visitor Consent] ──▶ 2. Recall Registry (https://secondhand-safe-recalls.vercel.app)
+│     │                                    └── bridge/action-bridge.html + bridge-actions.js
+│     │                                        • search_recalls (U.S. CPSC, Health Canada, Taiwan BSMI)
+│     │                                        • get_registry_overview
+│     │
+│     └── [Explicit Visitor Consent] ──▶ 3. Meetup Safety (https://secondhand-safe-meetup.vercel.app)
+│                                          └── bridge/action-bridge.html + bridge-actions.js
+│                                              • assess_transaction_risk (FTC, FBI IC3, Taiwan 165)
+│                                              • get_safety_overview
+```
 
 ## Why Three Independent Origins?
 
