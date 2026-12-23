@@ -1,0 +1,14 @@
+# Meetup & Payment Safety Advisor
+
+> Independent Open Agentic Web partner node evaluating secondhand transaction risk, payment methods, bait pricing, and in-person meetup checklists grounded in FTC, FBI IC3, and Taiwan 165 anti-fraud guidance.
+
+## Agentic Web Endpoints
+- Manifest: https://secondhand-safe-meetup.vercel.app/agent-manifest.json
+- Network Definition: https://secondhand-safe-meetup.vercel.app/meetup_safety_advisor.network.json
+- Links: https://secondhand-safe-meetup.vercel.app/links.json
+- Action Bridge: https://secondhand-safe-meetup.vercel.app/bridge/action-bridge.html
+
+## Grounded Site & Bridge Actions
+- get_safety_overview (read, bridge-shared): Lists supported payment risk profiles, categories, and anti-fraud sources.
+- assess_transaction_risk (read, bridge-shared): Scores transaction risk (0-100), flags scam signals, and builds an inspection checklist.
+- save_meetup_plan (irreversible, page-local): Saves a personal meetup safety plan in the visitor's browser after confirmation.

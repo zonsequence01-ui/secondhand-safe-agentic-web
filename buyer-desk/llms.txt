@@ -1,0 +1,19 @@
+# Secondhand Safe — Buyer Desk
+
+> Primary buyer workspace in the Secondhand Safe three-origin Open Agentic Web network. Evaluates secondhand listings locally for price sanity and collaborates with independent Recall Registry and Meetup & Payment Safety origins after visitor consent.
+
+## Agentic Web Endpoints
+- Manifest: https://secondhand-safe-desk.vercel.app/agent-manifest.json
+- Network Definition: https://secondhand-safe-desk.vercel.app/secondhand_safe_buyer_desk.network.json
+- Links: https://secondhand-safe-desk.vercel.app/links.json
+- Action Bridge: https://secondhand-safe-desk.vercel.app/bridge/action-bridge.html
+
+## Grounded Site Actions
+- get_desk_state (read): Returns the active secondhand listing, sample listings, and partner site links.
+- evaluate_listing_price (read): Checks asking price against secondhand market price bands and flags bait pricing.
+- draft_seller_questions (write): Drafts tailored verification questions for the seller.
+- send_seller_questions (irreversible): Dispatches drafted questions after explicit browser confirmation.
+
+## Connected Partner Origins
+- Public Product Recall Registry: https://secondhand-safe-recalls.vercel.app/recall_registry
+- Meetup & Payment Safety Advisor: https://secondhand-safe-meetup.vercel.app/meetup_safety_advisor

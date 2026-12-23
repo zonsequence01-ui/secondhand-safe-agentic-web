@@ -1,0 +1,14 @@
+# Public Product Recall Registry
+
+> Independent Open Agentic Web partner node serving U.S. CPSC, Health Canada, and Taiwan BSMI product recall lookups to visitors and external agentic sites via a cross-origin action bridge.
+
+## Agentic Web Endpoints
+- Manifest: https://secondhand-safe-recalls.vercel.app/agent-manifest.json
+- Network Definition: https://secondhand-safe-recalls.vercel.app/recall_registry.network.json
+- Links: https://secondhand-safe-recalls.vercel.app/links.json
+- Action Bridge: https://secondhand-safe-recalls.vercel.app/bridge/action-bridge.html
+
+## Grounded Site & Bridge Actions
+- get_registry_overview (read, bridge-shared): Lists recall authorities, categories, and record count.
+- search_recalls (read, bridge-shared): Searches public recall notices by brand, model, category, or query with official source URLs.
+- log_recall_watch (irreversible, page-local): Saves a product recall watch alert in the visitor's browser after confirmation.
