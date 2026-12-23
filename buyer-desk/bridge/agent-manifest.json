@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "secondhand_safe_buyer_desk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

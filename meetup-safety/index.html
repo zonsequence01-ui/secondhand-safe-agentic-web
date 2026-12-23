@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meetup &amp; Payment Safety Advisor — Secondhand Safe Network</title>
+    <meta name="description" content="Secondhand transaction risk evaluator and safe meetup advisor with cross-origin agent bridge support.">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./css/styles.css">
+    <script type="module" src="./js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">MS</span>
+          <span class="brand-name">Meetup &amp; Payment Safety</span>
+          <span class="brand-role">Partner Node · Anti-Fraud</span>
+        </a>
+        <nav class="network-nav" aria-label="Secondhand Safe network">
+          <a class="nav-pill" href="https://secondhand-safe-desk.vercel.app/">Buyer Desk</a>
+          <a class="nav-pill" href="https://secondhand-safe-recalls.vercel.app/">Recall Registry</a>
+          <a class="nav-pill" href="./" aria-current="page"><span class="nav-dot" aria-hidden="true"></span>Meetup Safety</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      <section class="hero-band">
+        <div class="hero-copy">
+          <h1>Spot secondhand payment scams before you transfer or meet</h1>
+          <p>Grounded in FTC, FBI IC3, and Taiwan 165 anti-fraud guidance. Evaluate payment methods, meetup locations, and seller pressure tactics directly here or from partner agentic sites via cross-origin consent.</p>
+        </div>
+        <span class="badge badge-safe">Cross-Origin Action Bridge Active</span>
+      </section>
+
+      <div class="workspace-grid">
+        <div>
+          <section class="panel" aria-labelledby="calc-heading">
+            <div class="panel-header">
+              <h2 id="calc-heading" class="panel-title">Transaction Risk Evaluator</h2>
+              <p class="panel-subtitle">Deterministic rule engine exposed to both visitors and peers</p>
+            </div>
+            <form id="risk-form" class="form-grid" style="margin-bottom:16px">
+              <div class="field">
+                <label for="category">Item category</label>
+                <select id="category" name="category">
+                  <option value="electronics">Electronics / Camera</option>
+                  <option value="baby-gear">Baby Gear</option>
+                  <option value="furniture">Furniture</option>
+                  <option value="appliances">Appliances</option>
+                  <option value="fitness">Fitness Equipment</option>
+                  <option value="general">General</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="paymentMethod">Payment method requested</label>
+                <select id="paymentMethod" name="paymentMethod">
+                  <option value="prepay-bank-wire">Advance bank wire / deposit before meeting</option>
+                  <option value="cash-in-person">Cash in person at public exchange zone</option>
+                  <option value="platform-escrow">Platform escrow / buyer protection</option>
+                  <option value="instant-transfer-on-site">Instant transfer after inspection</option>
+                  <option value="external-courier-link">Seller-provided courier link</option>
+                  <option value="gift-card-crypto">Gift cards or crypto</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="meetupType">Meetup / delivery setup</label>
+                <select id="meetupType" name="meetupType">
+                  <option value="public-zone">Public Safe Exchange Zone / transit lobby</option>
+                  <option value="seller-home-alone">Seller's private residence alone</option>
+                  <option value="isolated-parking">Quiet parking lot at night</option>
+                  <option value="shipping-off-platform">Off-platform shipping</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="askingPriceUsd">Asking price (USD)</label>
+                <input id="askingPriceUsd" name="askingPriceUsd" type="number" min="0" value="650">
+              </div>
+              <div class="field field-full">
+                <label for="sellerBehavior">Seller notes or messages</label>
+                <textarea id="sellerBehavior" name="sellerBehavior">Leaving town today, please wire $150 deposit via bank transfer to hold it and message me on WhatsApp.</textarea>
+              </div>
+              <div class="field-full">
+                <button type="submit" class="btn btn-primary">Evaluate Transaction Risk</button>
+              </div>
+            </form>
+            <div id="risk-output" class="verdict-card" aria-live="polite"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="matrix-heading">
+            <div class="panel-header">
+              <h2 id="matrix-heading" class="panel-title">Payment Method Risk Matrix</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Risk</th>
+                    <th>Guidance</th>
+                  </tr>
+                </thead>
+                <tbody id="payment-matrix"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="plans-heading">
+            <div class="panel-header">
+              <h2 id="plans-heading" class="panel-title">Saved Meetup Plans</h2>
+              <span class="badge badge-neutral">Browser Local</span>
+            </div>
+            <ul id="saved-plans" class="check-list"></ul>
+          </section>
+        </div>
+
+        <aside class="panel assistant-panel" aria-labelledby="assistant-heading">
+          <div class="panel-header">
+            <h2 id="assistant-heading" class="panel-title">Meetup Safety Assistant</h2>
+            <span class="badge badge-safe">BYOK</span>
+          </div>
+          <p class="assistant-note">Your messages and tool results stay between your browser and your chosen model provider. Saving a meetup plan asks for confirmation first.</p>
+          <p id="assistant-status" role="status">Connecting assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <span>Meetup &amp; Payment Safety Advisor · Open Agentic Web Partner Node</span>
+        <span>Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> · Network: <a href="./meetup_safety_advisor.network.json">meetup_safety_advisor.network.json</a></span>
+      </footer>
+    </main>
+  </body>
+</html>

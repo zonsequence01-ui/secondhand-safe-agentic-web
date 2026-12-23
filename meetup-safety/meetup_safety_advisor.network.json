@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "description": "Evaluates secondhand payment methods, scam patterns, and safe in-person meetup plans.",
+    "sample_queries": [
+      "A seller wants a bank wire deposit to hold a camera. What is the risk?",
+      "What should I check when meeting to buy a used Dyson vacuum?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "max_steps": 10,
+  "cruse": {
+    "version": 1
+  },
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "Meetup & Payment Safety Advisor",
+      "grounding_rules": "\nFacts and risk scores come only from website_* tool results and this conversation.\nAlways call website_assess_transaction_risk before giving a risk score, red flags, or meetup checklist.\nNever ask for passwords, bank numbers, or personal addresses.\nDo not ask the visitor to confirm an irreversible action in chat: the browser asks automatically before website_save_meetup_plan runs.\n"
+    }
+  },
+  "tools": [
+    {
+      "name": "meetup_safety_assistant",
+      "function": {
+        "description": "Assesses secondhand payment and meetup risks, detects scam signals, and builds safe inspection checklists.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Description of the secondhand deal, payment method, and meetup plan."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "\nYou are the assistant on the {site_name} website.\n{grounding_rules}\nWorkflow:\n- Call website_assess_transaction_risk with category, paymentMethod, meetupType, askingPriceUsd, marketLowUsd, and sellerBehavior whenever evaluating a transaction.\n- Call website_get_safety_overview if asked about supported payment profiles or reference sources.\n- Only call website_save_meetup_plan when the visitor explicitly asks to save a meetup safety plan.\nReport the riskScore, riskTier, redFlags, and top inspectionChecklist steps clearly.\n",
+      "tools": [
+        "website_get_safety_overview",
+        "website_assess_transaction_risk",
+        "website_save_meetup_plan"
+      ]
+    },
+    {
+      "name": "website_get_safety_overview",
+      "toolbox": "website_get_safety_overview"
+    },
+    {
+      "name": "website_assess_transaction_risk",
+      "toolbox": "website_assess_transaction_risk"
+    },
+    {
+      "name": "website_save_meetup_plan",
+      "toolbox": "website_save_meetup_plan"
+    }
+  ]
+}

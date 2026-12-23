@@ -1,0 +1,77 @@
+{
+  "brand": "Meetup & Payment Safety Advisor",
+  "networks": [
+    {
+      "name": "meetup_safety_advisor",
+      "front_man": "meetup_safety_assistant",
+      "hocon": "./meetup_safety_advisor.network.json",
+      "description": "Evaluates secondhand payment methods, scam red flags, and in-person meetup plans grounded in consumer protection guidance.",
+      "tags": [
+        "agentified-website",
+        "consumer-safety",
+        "anti-fraud"
+      ],
+      "sample_queries": [
+        "A seller wants a $200 bank wire deposit to hold a Sony camera before we meet. Is that safe?",
+        "Give me a safe meetup checklist for buying a used stroller in person."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Provides grounded transaction risk assessments to visitors and partner sites via the action bridge; does not initiate outbound partner calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "meetup_safety_advisor",
+    "front_man": "meetup_safety_assistant",
+    "available": false,
+    "reason": "Static deployment; browser runtime and cross-origin action bridge handle grounded assessments."
+  },
+  "theme": {
+    "primary": "#1b5e4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "meetup_safety_advisor",
+        "front_man": "meetup_safety_assistant",
+        "aliases": [
+          "meetup_safety_advisor",
+          "meetup_safety_assistant"
+        ],
+        "url": "meetup_safety_advisor"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_safety_overview",
+      "assess_transaction_risk",
+      "save_meetup_plan"
+    ]
+  }
+}

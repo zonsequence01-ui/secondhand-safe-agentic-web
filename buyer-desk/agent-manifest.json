@@ -1,0 +1,82 @@
+{
+  "brand": "Secondhand Safe — Buyer Desk",
+  "networks": [
+    {
+      "name": "secondhand_safe_buyer_desk",
+      "front_man": "buyer_desk_assistant",
+      "hocon": "./secondhand_safe_buyer_desk.network.json",
+      "description": "Checks secondhand listings for price sanity, queries the Public Product Recall Registry and Meetup & Payment Safety Advisor after visitor consent, and drafts seller verification questions.",
+      "tags": [
+        "agentified-website",
+        "consumer-safety",
+        "secondhand-marketplace"
+      ],
+      "sample_queries": [
+        "Evaluate the current Fisher-Price Rock 'n Play Sleeper listing and check the Recall Registry.",
+        "Check the Sony A7 IV listing for price sanity and ask Meetup & Payment Safety about the wire deposit.",
+        "Draft verification questions for the IKEA MALM dresser seller."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://secondhand-safe-recalls.vercel.app",
+    "https://secondhand-safe-meetup.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only the Public Product Recall Registry and Meetup & Payment Safety Advisor after explicit visitor consent. Visitor API keys and private notes are never shared with peers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "secondhand_safe_buyer_desk",
+    "front_man": "buyer_desk_assistant",
+    "available": false,
+    "reason": "Static deployment; browser runtime runs the network and coordinates cross-origin peer sites."
+  },
+  "theme": {
+    "primary": "#1b5e4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "secondhand_safe_buyer_desk",
+        "front_man": "buyer_desk_assistant",
+        "aliases": [
+          "secondhand_safe_buyer_desk",
+          "buyer_desk_assistant"
+        ],
+        "url": "secondhand_safe_buyer_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "evaluate_listing_price",
+      "draft_seller_questions",
+      "send_seller_questions"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "description": "Public product recall lookup assistant grounded in CPSC, Health Canada, and Taiwan BSMI recall records.",
+    "sample_queries": [
+      "Is the Fisher-Price Rock 'n Play Sleeper recalled?",
+      "Check IKEA MALM dresser recalls",
+      "What recalls are listed for baby gear?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "max_steps": 10,
+  "cruse": {
+    "version": 1
+  },
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "Public Product Recall Registry",
+      "grounding_rules": "\nFacts come only from website_* tool results and this conversation.\nNever invent recall IDs, dates, or agency URLs. Always cite the exact recall id, authority, hazard, remedy, and sourceUrl returned by website_search_recalls.\nIf no match is found, state that no matching recall appears in the bundled registry and recommend checking official portals.\nDo not ask the visitor to confirm an irreversible action in chat: the browser confirms website_log_recall_watch automatically.\n"
+    }
+  },
+  "tools": [
+    {
+      "name": "recall_registry_assistant",
+      "function": {
+        "description": "Checks products by brand, model, or category against public recall notices and saves optional recall watch alerts.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The product recall question."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "\nYou are the assistant on the {site_name} website.\n{grounding_rules}\nWorkflow:\n- Call website_search_recalls with brand, model, category, or query whenever a visitor or partner site asks about a product.\n- Call website_get_registry_overview when asked what sources or categories are covered.\n- Only call website_log_recall_watch when the visitor explicitly asks to save a watch alert for a product.\nKeep answers concise, structured, and cite sourceUrl verbatim.\n",
+      "tools": [
+        "website_get_registry_overview",
+        "website_search_recalls",
+        "website_log_recall_watch"
+      ]
+    },
+    {
+      "name": "website_get_registry_overview",
+      "toolbox": "website_get_registry_overview"
+    },
+    {
+      "name": "website_search_recalls",
+      "toolbox": "website_search_recalls"
+    },
+    {
+      "name": "website_log_recall_watch",
+      "toolbox": "website_log_recall_watch"
+    }
+  ]
+}

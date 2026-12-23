@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Secondhand Safe — Buyer Desk</title>
+    <meta name="description" content="Verify secondhand listings across independent recall and meetup safety agentic websites before you buy.">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./css/styles.css">
+    <script type="module" src="./js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">SS</span>
+          <span class="brand-name">Secondhand Safe</span>
+          <span class="brand-role">Buyer Desk</span>
+        </a>
+        <nav class="network-nav" aria-label="Secondhand Safe network">
+          <a class="nav-pill" href="./" aria-current="page"><span class="nav-dot" aria-hidden="true"></span>Buyer Desk</a>
+          <a class="nav-pill" href="https://secondhand-safe-recalls.vercel.app/" target="_blank" rel="noopener noreferrer">Recall Registry</a>
+          <a class="nav-pill" href="https://secondhand-safe-meetup.vercel.app/" target="_blank" rel="noopener noreferrer">Meetup Safety</a>
+          <button type="button" id="open-consent-log" class="btn btn-secondary btn-sm">
+            Consent Log <span id="consent-count-badge" class="badge badge-neutral">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      <section class="hero-band">
+        <div class="hero-copy">
+          <h1>Verify secondhand listings before you message or meet</h1>
+          <p>Check price sanity locally, then query the independent Public Product Recall Registry and Meetup &amp; Payment Safety Advisor across origins with explicit consent. Your API key and private notes stay strictly in your browser.</p>
+        </div>
+        <button type="button" id="run-peer-preview" class="btn btn-primary">Run Cross-Origin Peer Check</button>
+      </section>
+
+      <div class="workspace-grid">
+        <div>
+          <section class="panel" aria-labelledby="listings-heading">
+            <div class="panel-header">
+              <h2 id="listings-heading" class="panel-title">Inspect a Listing</h2>
+              <p class="panel-subtitle">Choose a real-world test listing or edit any field below</p>
+            </div>
+            <div id="listing-selector" class="listing-grid" role="group" aria-label="Sample listings"></div>
+
+            <form id="listing-form" class="form-grid">
+              <div class="field field-full">
+                <label for="title">Listing title</label>
+                <input id="title" name="title" type="text">
+              </div>
+              <div class="field">
+                <label for="brand">Brand</label>
+                <input id="brand" name="brand" type="text">
+              </div>
+              <div class="field">
+                <label for="model">Model</label>
+                <input id="model" name="model" type="text">
+              </div>
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category" name="category">
+                  <option value="baby-gear">Baby Gear</option>
+                  <option value="electronics">Electronics</option>
+                  <option value="furniture">Furniture</option>
+                  <option value="appliances">Appliances</option>
+                  <option value="fitness">Fitness</option>
+                  <option value="general">General</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="askingPriceUsd">Asking price (USD)</label>
+                <input id="askingPriceUsd" name="askingPriceUsd" type="number" min="0">
+              </div>
+              <div class="field">
+                <label for="paymentMethod">Payment method</label>
+                <select id="paymentMethod" name="paymentMethod">
+                  <option value="cash-in-person">Cash in person</option>
+                  <option value="platform-escrow">Platform escrow</option>
+                  <option value="instant-transfer-on-site">Instant transfer on site</option>
+                  <option value="prepay-bank-wire">Advance bank wire / deposit</option>
+                  <option value="external-courier-link">Seller courier link</option>
+                  <option value="gift-card-crypto">Gift card / crypto</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="meetupType">Meetup setup</label>
+                <select id="meetupType" name="meetupType">
+                  <option value="public-zone">Public Safe Exchange Zone</option>
+                  <option value="seller-home-alone">Seller's home alone</option>
+                  <option value="isolated-parking">Isolated parking lot</option>
+                  <option value="shipping-off-platform">Off-platform shipping</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="sellerNotes">Seller description / chat excerpt (shared with Meetup Safety if approved)</label>
+                <textarea id="sellerNotes" name="sellerNotes"></textarea>
+              </div>
+              <div class="field field-full">
+                <label for="privateNotes">Private buyer notes (never shared with partner origins)</label>
+                <input id="privateNotes" name="privateNotes" type="text">
+              </div>
+            </form>
+          </section>
+
+          <section class="panel" aria-labelledby="verdict-heading">
+            <div class="panel-header">
+              <h2 id="verdict-heading" class="panel-title">Safe to Buy? Verdict</h2>
+              <p class="panel-subtitle">Updates live with verifiable recall &amp; payment sources</p>
+            </div>
+            <div id="verdict-card" class="verdict-card" aria-live="polite"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="questions-heading">
+            <div class="panel-header">
+              <h2 id="questions-heading" class="panel-title">Seller Verification Questions</h2>
+              <span class="badge badge-warn">Irreversible Action Requires Confirmation</span>
+            </div>
+            <div class="field">
+              <label for="seller-questions">Drafted message for seller</label>
+              <textarea id="seller-questions" rows="5"></textarea>
+            </div>
+            <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <button type="button" id="open-send-dialog" class="btn btn-danger">Send Questions to Seller…</button>
+              <span class="panel-subtitle">Opens an explicit confirmation review before dispatch.</span>
+            </div>
+            <ul id="receipt-log" class="check-list" style="margin-top:12px"></ul>
+          </section>
+        </div>
+
+        <aside class="panel assistant-panel" aria-labelledby="assistant-heading">
+          <div class="panel-header">
+            <h2 id="assistant-heading" class="panel-title">Buyer Desk Assistant</h2>
+            <span class="badge badge-safe">3-Site Agentic Web</span>
+          </div>
+          <p class="assistant-note">Runs directly in your browser. Your key goes only to your chosen provider (OpenRouter offers free <code>:free</code> models). Partner calls and sending seller messages always ask first.</p>
+          <div class="prompt-chips" aria-label="Suggested prompts">
+            <button type="button" class="chip" data-quick-prompt="Evaluate the active listing for price sanity, check the Recall Registry, and check Meetup &amp; Payment Safety.">Full 3-site check</button>
+            <button type="button" class="chip" data-quick-prompt="Draft verification questions for this seller and ask me to confirm before sending them.">Draft &amp; confirm send</button>
+          </div>
+          <p id="assistant-status" role="status">Connecting assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <span>Secondhand Safe · Open Agentic Web Challenge · Apache-2.0</span>
+        <span>Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> · Network: <a href="./secondhand_safe_buyer_desk.network.json">secondhand_safe_buyer_desk.network.json</a></span>
+      </footer>
+    </main>
+
+    <dialog id="send-confirm-dialog" aria-labelledby="send-dialog-title">
+      <div class="dialog-inner">
+        <h2 id="send-dialog-title" class="panel-title" style="margin-bottom:8px">Confirm sending message to seller?</h2>
+        <p class="panel-subtitle" style="margin-bottom:12px">This action is marked irreversible. Review the exact questions below before dispatching them to the listing thread.</p>
+        <pre id="send-preview" style="white-space:pre-wrap;background:var(--paper-100);padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);font-family:var(--font-sans);font-size:0.9rem;margin:0"></pre>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-send-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-send-btn" class="btn btn-danger">Confirm &amp; Send</button>
+      </div>
+    </dialog>
+
+    <dialog id="consent-log-dialog" aria-labelledby="consent-dialog-title">
+      <div class="dialog-inner">
+        <div class="panel-header" style="margin-bottom:10px">
+          <h2 id="consent-dialog-title" class="panel-title">Cross-Site Consent Log</h2>
+          <span class="badge badge-safe">Privacy Audit</span>
+        </div>
+        <p class="panel-subtitle" style="margin-bottom:14px">Every payload sent to an external agentic origin is recorded below. Your BYOK API key and private buyer notes are never transmitted to partner sites.</p>
+        <div id="consent-log-list" style="max-height:55vh;overflow-y:auto"></div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="clear-consent-log" class="btn btn-secondary">Clear Log</button>
+        <button type="button" id="close-consent-log" class="btn btn-primary">Done</button>
+      </div>
+    </dialog>
+  </body>
+</html>

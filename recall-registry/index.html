@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Public Product Recall Registry — Secondhand Safe Network</title>
+    <meta name="description" content="Searchable public recall registry for secondhand goods with cross-origin agent bridge support.">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./css/styles.css">
+    <script type="module" src="./js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">RR</span>
+          <span class="brand-name">Public Product Recall Registry</span>
+          <span class="brand-role">Partner Node · Recalls</span>
+        </a>
+        <nav class="network-nav" aria-label="Secondhand Safe network">
+          <a class="nav-pill" href="https://secondhand-safe-desk.vercel.app/">Buyer Desk</a>
+          <a class="nav-pill" href="./" aria-current="page"><span class="nav-dot" aria-hidden="true"></span>Recall Registry</a>
+          <a class="nav-pill" href="https://secondhand-safe-meetup.vercel.app/">Meetup Safety</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      <section class="hero-band">
+        <div class="hero-copy">
+          <h1>Check secondhand goods against public recall notices</h1>
+          <p>Curated recall records from U.S. CPSC, Health Canada, and Taiwan BSMI. Visitors can search directly here, and partner sites like Secondhand Safe Buyer Desk can query this registry across origins after visitor consent.</p>
+        </div>
+        <span class="badge badge-safe">Cross-Origin Action Bridge Active</span>
+      </section>
+
+      <div class="workspace-grid">
+        <div>
+          <section class="panel" aria-labelledby="search-heading">
+            <div class="panel-header">
+              <h2 id="search-heading" class="panel-title">Search Recall Notices</h2>
+              <p id="recall-count" class="panel-subtitle mono"></p>
+            </div>
+            <div class="form-grid" style="margin-bottom:14px">
+              <div class="field">
+                <label for="recall-search">Brand, model, or keyword</label>
+                <input id="recall-search" type="search" placeholder="e.g. Fisher-Price, IKEA MALM, Anker A1366">
+              </div>
+              <div class="field">
+                <label for="recall-category">Category</label>
+                <select id="recall-category">
+                  <option value="all">All categories</option>
+                  <option value="baby-gear">Baby Gear</option>
+                  <option value="furniture">Furniture</option>
+                  <option value="electronics">Electronics</option>
+                  <option value="appliances">Appliances</option>
+                  <option value="fitness">Fitness</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Notice</th>
+                    <th>Product</th>
+                    <th>Hazard</th>
+                    <th>Remedy &amp; Source</th>
+                  </tr>
+                </thead>
+                <tbody id="recall-rows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="watch-heading">
+            <div class="panel-header">
+              <h2 id="watch-heading" class="panel-title">Saved Product Watches</h2>
+              <span class="badge badge-neutral">Browser Local</span>
+            </div>
+            <ul id="watch-list" class="check-list"></ul>
+          </section>
+        </div>
+
+        <aside class="panel assistant-panel" aria-labelledby="assistant-heading">
+          <div class="panel-header">
+            <h2 id="assistant-heading" class="panel-title">Recall Registry Assistant</h2>
+            <span class="badge badge-safe">BYOK</span>
+          </div>
+          <p class="assistant-note">Your messages and tool results go only to the model provider you select in settings below. Saving a recall watch asks for confirmation first.</p>
+          <p id="assistant-status" role="status">Connecting assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <span>Public Product Recall Registry · Open Agentic Web Partner Node</span>
+        <span>Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> · Network: <a href="./recall_registry.network.json">recall_registry.network.json</a></span>
+      </footer>
+    </main>
+  </body>
+</html>
